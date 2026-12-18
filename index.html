@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b211f">
+<title>Forest Warden · Android tower defense</title>
+<meta name="description" content="Explore Forest Warden, a pixel art tower defense game for Android. Watch the trailer, explore the campaign and see how battles are rendered.">
+<style>
+:root{color-scheme:dark;--ink:#ffefd0;--gold:#ffbf56;--soft:#bdd1c5;--line:#ffffff26;--deep:#081a19}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 60% 0,#214d41 0,transparent 48%),var(--deep);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main,header,footer{width:min(1160px,91%);margin:auto}
+header,nav,footer,.row,.logo,.play,.tools,.links{display:flex;align-items:center}
+header,footer,.row,.tools{justify-content:space-between}
+header{height:82px}
+.logo{gap:12px;font:700 22px Georgia,serif;letter-spacing:-.4px}
+.logo svg{height:34px;width:28px}
+nav,.links{gap:clamp(16px,3vw,34px);font-size:14px;font-weight:600}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button{background:none;font:inherit;cursor:pointer;border:none;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #fff4bc;outline-offset:5px}
+.external{color:var(--gold)}
+.cover{margin:0;outline:1px solid #fbe0ad69;outline-offset:-1px;box-shadow:0 12px 40px #00141044}
+img,video{display:block;width:100%;height:auto}
+.cover img{aspect-ratio:1280/464}
+.intro{gap:28px;padding:36px 0 42px}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.1;letter-spacing:-.035em;font-weight:500}
+h1{font-size:clamp(34px,4.2vw,58px)}
+h2{font-size:clamp(32px,3.8vw,46px)}
+h3{font-size:18px}
+p{color:var(--soft);line-height:1.65}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:700;font-size:12px;letter-spacing:2px;line-height:1.4;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.kicker:before{content:"";width:8px;height:8px;display:inline-block;background:var(--gold);transform:rotate(45deg);margin-left:2px;box-shadow:0 0 0 2px var(--deep),0 0 0 3px #a1773999}
+.intro p{font-size:clamp(16px,1.45vw,19px);margin-top:13px;max-width:680px}
+.play{justify-content:center;gap:12px;background:#ffc363;color:#291f13;padding:15px 24px;box-shadow:0 4px #a76132,inset 0 2px #ffe2a5;font-weight:700;white-space:nowrap;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%,0 5px);border-bottom:4px solid #ac6532}
+.play:before{content:"";border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.play small{opacity:.76;font-weight:500}
+.play:is(:hover,:focus-visible){background:#ffe5a0;color:#17170d}
+.play:active{transform:translateY(2px)}
+section{border-top:1px solid var(--line);padding:clamp(38px,5.4vw,70px) 0}
+.story{display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.story p,.dev p{margin:16px 0 0}
+.story picture{display:block;background:#153226}
+.story picture img{aspect-ratio:1056/696;object-fit:cover}
+.story a{display:inline-block;margin-top:19px;color:var(--gold);font-weight:600}
+.story a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:32px}
+.shot{display:grid;gap:10px;font-weight:600}
+.shot img{aspect-ratio:16/9;object-fit:cover}
+.shot span{display:flex;align-items:center;gap:12px}
+.shot span:after{content:"↗";margin-left:auto;color:var(--gold)}
+.shot:hover img{outline:2px solid var(--gold);outline-offset:3px}
+.dev .grid{gap:32px}
+.dev h3{color:#ffda90}
+.dev p{margin:6px 0 0}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);gap:22px;flex-wrap:wrap}
+footer p{font-size:14px}
+footer p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+dialog{background:#102623;color:var(--ink);width:min(1170px,96vw);max-width:96vw;max-height:96dvh;padding:0;border:1px solid #e8ba6b78;box-shadow:0 18px 80px #000b}
+dialog::backdrop{background:#030e10eb}
+body:has(dialog[open]){overflow:hidden}
+.tools{padding:8px 12px 8px 18px;gap:10px;font-size:16px;line-height:1.2}
+.tools button{width:44px;height:44px;font-size:24px}
+#caption{margin-right:auto}
+dialog img,dialog video{max-height:calc(94dvh - 70px);object-fit:contain;background:#051211}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dev .grid{grid-template-columns:1fr;gap:20px}
+ .story{grid-template-columns:1fr 1fr;gap:25px}
+ .play{padding:13px 15px}
+}
+@media(max-width:730px){
+ header{height:66px}.logo{font-size:19px;gap:7px}.logo svg{height:28px;width:23px}
+ .intro{padding:26px 0 32px;align-items:start;gap:20px;flex-direction:column}
+ nav .external{display:none}
+ .story{grid-template-columns:1fr}.story picture{order:1}
+ .play{padding:13px 22px}
+ .kicker{letter-spacing:1.5px;font-size:11px}
+ .tools{padding:4px 8px 4px 12px;font-size:14px;gap:0}
+ .tools button{flex-shrink:0}
+}
+@media(max-width:540px){
+ nav a:nth-child(2){display:none}
+ .grid{grid-template-columns:1fr;gap:23px;margin-top:21px}
+ .play{width:100%}.links{flex-wrap:wrap}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="#top" class="logo"><svg viewBox="0 0 14 17" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffc461" d="M1 1h12v10h-2v2H9v2H5v-2H3v-2H1z"/><path fill="#124838" d="M2 2h10v8h-2v2H8v2H6v-2H4v-2H2z"/><path fill="#ffe090" d="M6 3h2v2h1v1H8v1h2v1H9v1h2v1H8v2H6v-2H3V9h2V8H4V7h2V6H5V5h1z"/></svg>Forest Warden</a>
+<nav aria-label="Portfolio"><a href="#gallery">Gallery</a><a href="#development">Development</a><a class="external" href="https://forest-warden-project.oakimpala4.chatgpt.site">Project website ↗</a></nav>
+</header>
+<main>
+<figure class="cover"><img width="1280" height="464" alt="Forest Warden, a pixel art castle overlooking a river valley at dawn" src="media/cover.png"></figure>
+<div class="intro row">
+<div><div class="kicker">Android · Tower defense</div>
+<h1>Hold the road to the castle.</h1>
+<p>Build towers, lead a hero and defend three regions across 25 campaign levels. Play offline, take on Veteran mode or see how long you can last in Endless.</p></div>
+<a class="play" id="watch" href="media/trailer.mp4">Watch trailer <small>0:21</small></a>
+</div>
+<section class="story" aria-labelledby="story-title">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="media/citadel.png"><img alt="Close-up of the Ranger and six tower types defending Citadel Road" width="1056" height="696" src="media/defense.webp"></picture>
+<div><div class="kicker">Level 10 · Citadel Road</div>
+<h2 id="story-title">Three roads.<br>One last bend.</h2>
+<p>A cannon can hold the first bend, but two more roads join the fight downstream. Spend all your gold near the entrance and you’ll have little left to defend the last stretch.</p>
+<p>The Ranger and Druid can move between lanes. When a boss disables a tower, a well-timed hero ability can buy you a few precious seconds.</p>
+<a class="full" href="media/citadel.png">See the full battlefield ↗</a></div>
+</section>
+<section id="gallery">
+<div class="kicker">In-game gallery</div>
+<h2>From the valley to Storm Gate</h2>
+<div class="grid">
+<a class="shot" href="media/world.png"><img src="media/world.png" alt="The first ten levels on the campaign map"><span>Campaign map</span></a>
+<a class="shot" href="media/build.png"><img src="media/build.png" alt="An open panel with the prices and stats of all six towers"><span>Choosing a tower</span></a>
+<a class="shot" href="media/rain.png"><img src="media/rain.png" alt="The Ranger defending a rainy forest with towers alongside the river"><span>Rain over Greenwood</span></a>
+<a class="shot" href="media/blizzard.png"><img src="media/blizzard.png" alt="The Druid near two bridges crossing a snowbound river"><span>Blizzard at Storm Gate</span></a>
+<a class="shot" href="media/night.png"><img src="media/night.png" alt="The Rift King enters under cover of night"><span>The Rift King arrives</span></a>
+<a class="shot" href="media/victory.png"><img src="media/victory.png" alt="A three-star victory, a treasure chest and the battle statistics"><span>Victory and rewards</span></a>
+</div>
+</section>
+<section id="development" class="dev">
+<div class="kicker">Development</div><h2>Inside Forest Warden</h2>
+<div class="grid">
+<article><h3>Offline on Android</h3><p>A Java app hosts the JavaScript game in an Android WebView. Maps, character animations, sound and campaign saves live on the device.</p></article>
+<article><h3>Rendering the battle</h3><p>The simulation advances in 1/60-second steps. HTML5 Canvas draws the terrain, units and effects together offscreen before displaying each frame.</p></article>
+<article><h3>Six languages</h3><p>Boss warnings have to fit even on small screens. Automated tests check five boss panels in six languages at eight viewport widths, covering 240 layouts.</p></article>
+</div>
+</section>
+</main>
+<footer><p>Trailer music · <a href="https://opengameart.org/content/hopeorchestral-battle-music">Hope by MintoDog</a></p><div class="links"><a href="https://forest-warden-project.oakimpala4.chatgpt.site">Project website ↗</a><a href="https://www.sideprojectors.com/project/116564/forest-warden">Acquisition listing ↗</a></div></footer>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="tools"><strong id="caption" aria-live="polite"></strong><button type="button" aria-label="Previous screenshot" id="prev">←</button><button type="button" aria-label="Next screenshot" id="next">→</button><button type="button" id="close" aria-label="Close" autofocus>×</button></div>
+<img id="photo" hidden alt="">
+<video hidden controls playsinline preload="none" aria-label="Forest Warden trailer with instrumental music" src="media/trailer.mp4"></video>
+</dialog>
+<script>
+(() => {
+ const viewer = document.querySelector('#viewer');
+ if (!viewer.showModal) return;
+ const photo = document.querySelector('#photo'), video = document.querySelector('video');
+ const caption = document.querySelector('#caption'), prev = document.querySelector('#prev'), next = document.querySelector('#next');
+ const shots = Array.from(document.querySelectorAll('.shot,.full'));
+ let at = 0;
+ function choose(i) {
+   at = (i + shots.length) % shots.length;
+   const link = shots[at], thumb = link.querySelector('img');
+   photo.src = link.href;
+   photo.alt = thumb ? thumb.alt : 'The full battlefield on Citadel Road';
+   caption.textContent = thumb ? link.textContent : 'Citadel Road';
+ }
+ function show(link, i) {
+   link.addEventListener('click', e => {
+     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+     e.preventDefault();
+     const film = i < 0;
+     prev.hidden = next.hidden = photo.hidden = film;
+     video.hidden = !film;
+     if (film) caption.textContent = 'Forest Warden · Trailer';
+     else choose(i);
+     viewer.showModal();
+     if (film) video.play().catch(() => {});
+   });
+ }
+ shots.forEach(show);
+ show(document.querySelector('#watch'), -1);
+ prev.onclick = () => choose(at - 1);
+ next.onclick = () => choose(at + 1);
+ document.querySelector('#close').onclick = () => viewer.close();
+ viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+ viewer.addEventListener('keydown', e => {
+   if (!video.hidden) return;
+   if (e.key === 'ArrowLeft') choose(at - 1);
+   if (e.key === 'ArrowRight') choose(at + 1);
+ });
+ viewer.addEventListener('close', () => { video.pause(); if(video.readyState) video.currentTime = 0; });
+})();
+</script>
+</body>
+</html>
